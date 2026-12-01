@@ -75,6 +75,7 @@
       z-index: 1;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 40%, transparent 70%);
       transform: translate(-50%, -50%);
+      will-change: transform;
       transition: opacity 0.3s ease;
     }
 
@@ -85,16 +86,10 @@
       left: 12%;
       width: 68vw;
       height: 110vh;
-      background: linear-gradient(168deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.018) 38%, transparent 72%);
+      background: radial-gradient(ellipse at 28% 8%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 42%, transparent 72%);
       transform: rotate(-14deg);
-      filter: blur(42px);
+      opacity: 0.7;
       pointer-events: none;
-      animation: beamPulse 8s ease-in-out infinite alternate;
-    }
-
-    @keyframes beamPulse {
-      0% { opacity: 0.45; transform: rotate(-14deg) scaleY(0.96); }
-      100% { opacity: 0.88; transform: rotate(-12deg) scaleY(1.04); }
     }
 
     /* 通用布局容器 */
@@ -116,8 +111,8 @@
       right: 0;
       z-index: 50;
       background: rgba(9, 9, 11, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -147,6 +142,10 @@
     }
     .ken-burns-active {
       animation: kenBurnsPan 16s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+    .ken-burns-active.kb-run {
+      animation-play-state: running;
     }
 
     /* 导演监视器扫描线与取景框 */
@@ -441,6 +440,20 @@
       }
     }
 
+    /* 性能与无障碍：减少动态 / 触屏隐藏聚光灯 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ken-burns-active { animation: none !important; }
+    }
+    @media (pointer: coarse) {
+      #cursorSpotlight { display: none !important; }
+    }
+
     /* 自定义滚动条 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #09090b; }
@@ -455,7 +468,7 @@
 
   <!-- 胶片颗粒与聚光灯层 -->
   <div class="film-grain-overlay"></div>
-  <div id="cursorSpotlight" style="left: 303px; top: 321px;"></div>
+  <div id="cursorSpotlight" style="left: 0; top: 0;"></div>
 
   <!-- 顶部操作反馈 Toast -->
   <div id="toastNotice" class=""></div>
@@ -543,7 +556,7 @@
           <div style="position: relative; border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; background: #111115;">
             <!-- 导演视觉图 -->
             <div style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: #0c0c0f;">
-              <img id="directorPortraitImg" src="assets/covers/director.jpg" alt="胡宗毅 HU ZONG YI" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;" />
+              <img id="directorPortraitImg" src="assets/covers/director.webp" alt="胡宗毅 HU ZONG YI" loading="lazy" decoding="async" width="960" height="1200" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;" />
               <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
               <!-- 监视器四角标记 -->
@@ -656,7 +669,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/01-mia.jpg" alt="《Mia&#x27;s Wild Wonderland》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/01-mia.webp" alt="《Mia&#x27;s Wild Wonderland》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -713,7 +726,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/02-ceo.jpg" alt="《The CEO&#x27;s Sweet Punishment》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/02-ceo.webp" alt="《The CEO&#x27;s Sweet Punishment》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -770,7 +783,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/03-liaozhai.jpg" alt="《聊斋·换心》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/03-liaozhai.webp" alt="《聊斋·换心》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -827,7 +840,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/04-jianzaijian.jpg" alt="《见再见》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/04-jianzaijian.webp" alt="《见再见》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -884,7 +897,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/05-xinqu.jpg" alt="《心瞿》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/05-xinqu.webp" alt="《心瞿》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -941,7 +954,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/06-king.jpg" alt="《THE KING OF SORROW》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/06-king.webp" alt="《THE KING OF SORROW》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -998,7 +1011,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/07-lynkco.jpg" alt="《LYNK &amp; CO 领克》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/07-lynkco.webp" alt="《LYNK &amp; CO 领克》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -1055,7 +1068,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="assets/covers/08-sanjie.jpg" alt="《三界绒游记》" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="assets/covers/08-sanjie.webp" alt="《三界绒游记》" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -1263,7 +1276,7 @@
     }
 
     // 导演形象照
-    const DEFAULT_DIRECTOR_PORTRAIT = "assets/covers/director.jpg";
+    const DEFAULT_DIRECTOR_PORTRAIT = "assets/covers/director.webp";
 
     // 默认 8 部代表作完整数据（按用户指定编号 / 01 至 / 08 排列）
     function getDefaultWorksData() {
@@ -1277,7 +1290,7 @@
     "tagline": "合家欢奇幻 · 白虎、玫瑰庄园与通灵少女",
     "cameraSpec": "ARRI ALEXA 35 · 65MM PORTRAIT",
     "baseTimecode": "00:00:00:",
-    "cover": "assets/covers/01-mia.jpg",
+    "cover": "assets/covers/01-mia.webp",
     "synopsis": "海外合家欢短剧《The Billionaire's Animal Whisperer》第 37 集。拥有与动物心灵相通能力的少女 Mia，在玫瑰庄园里与白虎并肩，化解家族内部的暗流。全片以暖金色晨光、细腻的动物毛发渲染与柔和的面部微表情，构建出童话般的安全感与治愈感；竖屏构图不断拉近人物之间的亲密距离，适合移动端沉浸观看。",
     "metaYear": "2026",
     "metaGenre": "海外短剧 / 合家欢奇幻",
@@ -1300,7 +1313,7 @@
     "tagline": "暗黑甜宠 · 强钩子海外竖屏短剧",
     "cameraSpec": "ARRI ALEXA MINI LF · 50MM ANAMORPHIC",
     "baseTimecode": "00:01:01:",
-    "cover": "assets/covers/02-ceo.jpg",
+    "cover": "assets/covers/02-ceo.webp",
     "synopsis": "海外竖屏短剧《The CEO's Sweet Punishment》第 23—24 集连播。冷调蓝光与玫瑰红形成强烈的情绪对位，锁链、红玫瑰与西装构成权力关系的视觉隐喻；两集以高密度反转推进人物关系，结尾的钩子为下一集留存情绪势能。",
     "metaYear": "2025",
     "metaGenre": "海外短剧 / 暗黑甜宠",
@@ -1328,7 +1341,7 @@
     "tagline": "东方志怪 · 阴司判官与月下夜宴",
     "cameraSpec": "ARRI ALEXA 65 · 40MM ANAMORPHIC",
     "baseTimecode": "00:02:14:",
-    "cover": "assets/covers/03-liaozhai.jpg",
+    "cover": "assets/covers/03-liaozhai.webp",
     "synopsis": "取材《聊斋志异》的东方志怪短片。阴司陆判官设下月下夜宴，与书生以酒换心；红灯笼、纸人与幽蓝的阴司门庭交织出阴阳两界的荒诞与温情。全片以高饱和的红蓝对撞用光、戏曲化的人物造型与夸张的面部表演，重构中国古典志怪的当代影像质感。",
     "metaYear": "2024",
     "metaGenre": "古装奇幻 / 志怪短片",
@@ -1351,7 +1364,7 @@
     "tagline": "日系青春治愈 · 湖畔车站的告别练习",
     "cameraSpec": "SONY VENICE 2 · 50MM SOFT FLARE",
     "baseTimecode": "00:03:55:",
-    "cover": "assets/covers/04-jianzaijian.jpg",
+    "cover": "assets/covers/04-jianzaijian.webp",
     "synopsis": "春日湖畔、樱花与旧车站的青春短片。举着相机的男孩与站台上的女孩，在同一片湖光里练习告别：镜头记录下的究竟是对方，还是不愿放手的自己。全片以自然光、浅景深与克制的手持感，保留日系影像特有的透明与留白。",
     "metaYear": "2026",
     "metaGenre": "青春 / 治愈短片",
@@ -1374,7 +1387,7 @@
     "tagline": "人物情绪肖像 · 一次关于凝视的影像实验",
     "cameraSpec": "ARRI ALEXA MINI · 85MM PORTRAIT",
     "baseTimecode": "00:06:00:",
-    "cover": "assets/covers/05-xinqu.jpg",
+    "cover": "assets/covers/05-xinqu.webp",
     "synopsis": "以人物面孔为唯一舞台的情绪短片。固定机位与极简的灰白背景，把注意力全部交还给眼神、呼吸与肌肉的细微颤动；水彩色块在画面边缘晕开，像记忆在表情之下缓慢渗出。这是一次命题创作，也是一次关于“被看见”的影像实验。",
     "metaYear": "2025",
     "metaGenre": "人物肖像 / 实验短片",
@@ -1397,7 +1410,7 @@
     "tagline": "暗黑奇幻史诗 · 七集海外竖屏短剧",
     "cameraSpec": "ARRI ALEXA LF · 32MM ANAMORPHIC",
     "baseTimecode": "00:07:31:",
-    "cover": "assets/covers/06-king.jpg",
+    "cover": "assets/covers/06-king.webp",
     "synopsis": "七集暗黑奇幻短剧的开篇。被诅咒的国王、圣泉与十二柱圣岛，在血色花瓣与冷灰石廊之间展开一场关于执念与复活的史诗。竖屏景深把人物压在画面中央，巨大王冠与破碎铠甲形成强烈的雕塑感，为后续六集埋下命运伏笔。",
     "metaYear": "2024",
     "metaGenre": "海外短剧 / 暗黑奇幻",
@@ -1420,7 +1433,7 @@
     "tagline": "汽车品牌 TVC · 海岸公路上的速度与光",
     "cameraSpec": "ARRI ALEXA 65 · 24MM WIDE",
     "baseTimecode": "00:09:50:",
-    "cover": "assets/covers/07-lynkco.jpg",
+    "cover": "assets/covers/07-lynkco.webp",
     "synopsis": "为领克打造的汽车品牌 TVC。清晨的海岸公路、逆光海面与被车轮卷起的尘雾，构成一条不断向前的时间线；车身反射的暖金日光与冷灰岩石形成质感对撞，把“向远方出发”的品牌情绪压缩在 41 秒里。",
     "metaYear": "2026",
     "metaGenre": "商业广告 / 汽车 TVC",
@@ -1443,7 +1456,7 @@
     "tagline": "毛绒定格质感 · 三界奇幻公路冒险",
     "cameraSpec": "PHANTOM FLEX · 50MM MACRO (MINIATURE)",
     "baseTimecode": "00:10:31:",
-    "cover": "assets/covers/08-sanjie.jpg",
+    "cover": "assets/covers/08-sanjie.webp",
     "synopsis": "以毛绒玩偶与微缩场景搭建的奇幻短片。小牛、团子、戴官帽的小人与红衣小马从红色绒草地出发，踏上通往三界牌坊的彩虹之路——灯笼、云海、霞光与手作质感，把东方神话拍成一场温暖的毛绒公路电影。制作组：GHZ。",
     "metaYear": "2025",
     "metaGenre": "奇幻短片 / 毛绒定格",
@@ -1468,6 +1481,7 @@
     let activeEpisodeIndex = 0;
     let directEditEnabled = false; // 公开展示版永久关闭编辑
     let bwScrollObserver = null;
+    let kbObserver = null;
 
     // 初始化读取数据
     // 公开展示版：作品数据固定内置，不读取、不保存任何本地修改
@@ -1593,7 +1607,7 @@
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
-                  <img src="${item.cover}" alt="${item.titleCn}" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                  <img src="${item.cover}" alt="${item.titleCn}" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                   <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
                   <!-- 顶部监视器 OSD 状态栏 -->
@@ -1654,7 +1668,7 @@
           return `
             <article class="work-card reveal-item" onclick="openWorkDetail('${item.id}')" style="cursor: pointer; display: flex; flex-direction: column;">
               <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507;">
-                <img src="${item.cover}" alt="${item.titleCn}" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                <img src="${item.cover}" alt="${item.titleCn}" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                 <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
                 <div style="position: absolute; top: 0.75rem; left: 0.85rem; right: 0.85rem; display: flex; justify-content: space-between; align-items: center;">
                   <span class="font-mono-code" style="background: rgba(0,0,0,0.72); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; color: #fff;">/ ${seqStr} · ${item.category}</span>
@@ -1710,7 +1724,7 @@
       } else {
         stageMediaHTML = `
           <div style="position: relative; width: 100%; height: 100%; overflow: hidden; background: #050507;">
-            <img src="${work.cover}" alt="${work.titleCn}" class="storyboard-visual ken-burns-active" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            <img src="${work.cover}" alt="${work.titleCn}" class="storyboard-visual ken-burns-active" loading="lazy" decoding="async" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
             <div class="monitor-scanlines" style="position: absolute; inset: 0; pointer-events: none;"></div>
 
             <!-- 监视器顶部信息栏 -->
@@ -1925,6 +1939,18 @@
           card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0)";
         };
       });
+
+      // 封面 Ken Burns 只在进入视口时运行，离屏立即暂停
+      if ("IntersectionObserver" in window) {
+        if (!kbObserver) {
+          kbObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle("kb-run", entry.isIntersecting);
+            });
+          }, { rootMargin: "120px" });
+        }
+        document.querySelectorAll(".storyboard-visual").forEach((img) => kbObserver.observe(img));
+      }
     }
 
     // ==================== 调整作品序号顺序弹窗逻辑 ====================
@@ -2232,27 +2258,38 @@
     // ==================== 首屏银盐微尘 Canvas、视差、聚光灯与实时时间码动效 ====================
     function initNoirEffects() {
       // 1. 顶部阅读进度条
+      const bar = document.getElementById("scrollProgressBar");
+      let scrollRaf = 0;
       window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-        const bar = document.getElementById("scrollProgressBar");
-        if (bar) bar.style.width = pct + "%";
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+          if (bar) bar.style.width = pct + "%";
+        });
       }, { passive: true });
 
       // 2. 鼠标跟随聚光灯与首屏视差
       const spotlight = document.getElementById("cursorSpotlight");
       const watermark = document.getElementById("heroWatermark");
+      let mouseRaf = 0, lastX = 0, lastY = 0;
       window.addEventListener("mousemove", (e) => {
-        if (spotlight) {
-          spotlight.style.left = e.clientX + "px";
-          spotlight.style.top = e.clientY + "px";
-        }
-        if (watermark && window.innerWidth > 768) {
-          const offsetX = ((e.clientX / window.innerWidth) - 0.5) * -28;
-          const offsetY = ((e.clientY / window.innerHeight) - 0.5) * -18;
-          watermark.style.transform = `translate(${offsetX}px, calc(-50% + ${offsetY}px))`;
-        }
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (mouseRaf) return;
+        mouseRaf = requestAnimationFrame(() => {
+          mouseRaf = 0;
+          if (spotlight) {
+            spotlight.style.transform = `translate(${lastX}px, ${lastY}px) translate(-50%, -50%)`;
+          }
+          if (watermark && window.innerWidth > 768) {
+            const offsetX = ((lastX / window.innerWidth) - 0.5) * -28;
+            const offsetY = ((lastY / window.innerHeight) - 0.5) * -18;
+            watermark.style.transform = `translate(${offsetX}px, calc(-50% + ${offsetY}px))`;
+          }
+        });
       }, { passive: true });
 
       // 3. 键盘左右方向键在独立作品界面间快速切换
@@ -2270,7 +2307,7 @@
         }
       });
 
-      // 4. 实时跳动的 SMPTE 24FPS 帧率时间码
+      // 4. 监视器时间码（1 秒一跳，降低常驻开销）
       let frameTick = 0;
       setInterval(() => {
         frameTick = (frameTick + 1) % 24;
@@ -2279,13 +2316,15 @@
           const base = el.getAttribute("data-base") || "00:00:14:";
           el.textContent = base + frameStr;
         });
-      }, 125);
+      }, 1000);
 
       // 5. 首屏银盐胶片微尘粒子动画
       const canvas = document.getElementById("noirParticlesCanvas");
       if (!canvas) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const ctx = canvas.getContext("2d");
       let width = 0, height = 0;
+      let heroVisible = true, lastFrame = 0;
       const particles = [];
 
       function resizeCanvas() {
@@ -2295,7 +2334,7 @@
       resizeCanvas();
       window.addEventListener("resize", resizeCanvas);
 
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 24; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -2306,7 +2345,11 @@
         });
       }
 
-      function animateParticles() {
+      function animateParticles(ts) {
+        requestAnimationFrame(animateParticles);
+        if (!heroVisible || document.hidden) return;
+        if (ts - lastFrame < 33) return;
+        lastFrame = ts;
         ctx.clearRect(0, 0, width, height);
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -2321,9 +2364,13 @@
           ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
           ctx.fill();
         }
-        requestAnimationFrame(animateParticles);
       }
-      animateParticles();
+      requestAnimationFrame(animateParticles);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          heroVisible = entries[0].isIntersecting;
+        }, { threshold: 0 }).observe(canvas.parentElement);
+      }
     }
 
     // 页面启动入口
