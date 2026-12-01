@@ -75,7 +75,6 @@
       z-index: 1;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 40%, transparent 70%);
       transform: translate(-50%, -50%);
-      will-change: transform;
       transition: opacity 0.3s ease;
     }
 
@@ -665,7 +664,7 @@
       <!-- 视图 A：点开前 —— 按顺序直接排列 · 动态分镜简略展示列表 -->
       <div id="worksListView" style="display: block;">
         <div id="worksContainer" class="works-grid-single">
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-01')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-01')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -722,7 +721,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-02')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-02')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -779,7 +778,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-03')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-03')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -836,7 +835,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-04')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-04')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -893,7 +892,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-05')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-05')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -950,7 +949,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-06')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-06')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -1007,7 +1006,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-07')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-07')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -1064,7 +1063,7 @@
                 </div>
               </div>
             </article>
-            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-08')" style="cursor: pointer; transform: perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <article class="work-card reveal-item is-visible" onclick="openWorkDetail('work-08')" style="cursor: pointer;">
               <div class="work-row-single">
                 <!-- 左侧：正片封面监视器窗 -->
                 <div style="position: relative; aspect-ratio: 16/9; overflow: hidden; background: #050507; border-bottom: 1px solid var(--border-subtle);">
@@ -1711,6 +1710,8 @@
       const currentEp = episodes[activeEpisodeIndex] || episodes[0];
 
       // 构建舞台区域：若该分集已配置视频直链或本地视频，则渲染播放器，否则默认呈现动态分镜预览舞台
+      const netInfo = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const slowNetwork = !!(netInfo && (netInfo.saveData || /(^|-)2g$|3g/.test(netInfo.effectiveType || "")));
       let stageMediaHTML = "";
       if (currentEp.videoUrl && currentEp.videoUrl.trim() !== "") {
         const url = currentEp.videoUrl.trim();
@@ -1719,7 +1720,7 @@
           const iframeSrc = srcMatch ? srcMatch[1] : url;
           stageMediaHTML = `<iframe src="${iframeSrc}" style="width:100%; height:100%; border:0;" allowfullscreen></iframe>`;
         } else {
-          stageMediaHTML = `<video src="${url}" poster="${isVerticalWork ? '' : work.cover}" controls autoplay muted playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain; background:transparent;"></video>`;
+          stageMediaHTML = `<video src="${url}" poster="${isVerticalWork ? '' : work.cover}" controls ${slowNetwork ? '' : 'autoplay muted'} playsinline preload="${slowNetwork ? 'none' : 'metadata'}" style="width:100%; height:100%; object-fit:contain; background:transparent;"></video>`;
         }
       } else {
         stageMediaHTML = `
